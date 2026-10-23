@@ -45,6 +45,7 @@ queue_release() {
 CORE_REPO="${CORE_REPO:-applejuicenetz/core}"
 COLLECTOR_REPO="${COLLECTOR_REPO:-applejuicenetz/collector}"
 JAVAGUI_REPO="${JAVAGUI_REPO:-applejuicenetz/gui-java}"
+PHPGUI_REPO="${PHPGUI_REPO:-applejuicenetz/phpgui}"
 PUBLISHED_REPO_URL="${PUBLISHED_REPO_URL:-https://applejuicenetz.github.io/flatpak/repo/}"
 PUBLISHED_GPG_FILE="${PUBLISHED_GPG_FILE:-${PROJECT_ROOT}/repo/applejuice.gpg}"
 
@@ -72,6 +73,8 @@ gh api "repos/${COLLECTOR_REPO}/releases/latest" > "$WORK_DIR/collector.json"
 queue_release "$COLLECTOR_REPO" io.github.applejuicenetz.collector AJCollector stable "$WORK_DIR/collector.json"
 gh api "repos/${JAVAGUI_REPO}/releases/latest" > "$WORK_DIR/javagui.json"
 queue_release "$JAVAGUI_REPO" io.github.applejuicenetz.javagui AJCoreGUI stable "$WORK_DIR/javagui.json"
+gh api "repos/${PHPGUI_REPO}/releases/latest" > "$WORK_DIR/phpgui.json"
+queue_release "$PHPGUI_REPO" io.github.applejuicenetz.phpgui AJphpGUI stable "$WORK_DIR/phpgui.json"
 
 if [[ -s "$WORK_DIR/carry-over.txt" ]]; then
     ostree init --repo="$WORK_DIR/published-repo" --mode=archive-z2

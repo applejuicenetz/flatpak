@@ -4,6 +4,7 @@
 
 - **appleJuice Core:** Client für Downloads und Uploads.
 - **Java-GUI:** grafische Oberfläche für den Core.
+- **phpGUI:** Weboberfläche für den Core, läuft lokal und öffnet sich im Browser.
 - **Information Collector:** Werkzeug zum Sammeln von Core-Informationen.
 
 ## Voraussetzungen
@@ -29,6 +30,7 @@ Alternativ installierst du sie über die Kommandozeile:
 ```shell
 flatpak install --user applejuice io.github.applejuicenetz.core//stable
 flatpak install --user applejuice io.github.applejuicenetz.javagui//stable
+flatpak install --user applejuice io.github.applejuicenetz.phpgui//stable
 flatpak install --user applejuice io.github.applejuicenetz.collector//stable
 ```
 
@@ -39,10 +41,11 @@ Starte die Anwendungen über das Anwendungsmenü oder mit:
 ```shell
 flatpak run io.github.applejuicenetz.core
 flatpak run io.github.applejuicenetz.javagui
+flatpak run io.github.applejuicenetz.phpgui
 flatpak run io.github.applejuicenetz.collector
 ```
 
-Die Java-GUI benötigt einen laufenden Core.
+Die Java-GUI und die phpGUI benötigen einen laufenden Core. Die phpGUI zeigt ein Tray-Symbol zum Beenden und öffnet die Oberfläche unter `http://127.0.0.1:8088/`.
 
 ## Core-Beta verwenden
 

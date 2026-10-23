@@ -27,6 +27,7 @@ Paketänderungen gehören in die jeweiligen Quellrepositories.
 | `applejuicenetz/core` | `io.github.applejuicenetz.core` | `AJCore` | `stable` und `beta` |
 | `applejuicenetz/collector` | `io.github.applejuicenetz.collector` | `AJCollector` | `stable` |
 | `applejuicenetz/gui-java` | `io.github.applejuicenetz.javagui` | `AJCoreGUI` | `stable` |
+| `applejuicenetz/phpgui` | `io.github.applejuicenetz.phpgui` | `AJphpGUI` | `stable` |
 
 Für jeden importierten Release sind genau zwei Bundles erforderlich: `amd64`/`x86_64` und `aarch64`/`arm64`. Unterstützte Namen sind beispielsweise `AJCore-linux-amd64.flatpak` und `AJCore.0.31.150-aarch64.flatpak`. Der Präfix muss von `.` oder `-` gefolgt sein; Architektur steht unmittelbar vor `.flatpak`.
 
@@ -34,7 +35,7 @@ Für jeden importierten Release sind genau zwei Bundles erforderlich: `amd64`/`x
 - Hat dieser keine `.flatpak`-Assets, werden beide veröffentlichten Stable-Referenzen aus `PUBLISHED_REPO_URL` übernommen. Deren GPG-Signaturen werden mit `PUBLISHED_GPG_FILE` geprüft.
 - Core-Beta verwendet den neuesten nicht als Entwurf markierten Pre-Release, dessen `published_at` neuer als der Stable-Release ist. `prerelease` entscheidet, nicht Tagname oder Bundle-Branch.
 - Ohne neueren Pre-Release folgt Beta dem Stable-Release, sofern dieser Flatpak-Assets besitzt. Ohne solche Assets werden keine Beta-Bundles importiert.
-- Collector und Java-GUI verwenden jeweils den neuesten regulären Release.
+- Collector, Java-GUI und phpGUI verwenden jeweils den neuesten regulären Release.
 - Fehlende einzelne oder mehrdeutige Assets brechen den Import ab; ältere Releases dienen nicht als Ersatz.
 - Vor Bundle-Import werden alle ausgewählten Bundles heruntergeladen und vorhandene GitHub-SHA256-Digests geprüft. Stable-Übernahmen aus dem veröffentlichten Repository erfolgen vorher und können das Zielrepository bereits verändern.
 - Bundle-Import erfolgt zuerst in ein temporäres Staging-Repository, danach mit expliziter Zielreferenz und Signatur ins Zielrepository.
@@ -55,7 +56,7 @@ Reihenfolge: `repo-init`, `gpg-key-import`, `import-bundles`, `repo-sign`, `repo
 
 Konfigurierbare Variablen:
 
-- `CORE_REPO`, `COLLECTOR_REPO`, `JAVAGUI_REPO`: alternative Release-Repositories.
+- `CORE_REPO`, `COLLECTOR_REPO`, `JAVAGUI_REPO`, `PHPGUI_REPO`: alternative Release-Repositories.
 - `REPO_DIR`: Import-Ziel des Skripts; Make-Ziele initialisieren und signieren weiterhin `./repo/`. Für abweichende Ziele den vollständigen Ablauf explizit anpassen.
 - `PUBLISHED_REPO_URL`: standardmäßig `https://applejuicenetz.github.io/flatpak/repo/`.
 - `PUBLISHED_GPG_FILE`: standardmäßig `repo/applejuice.gpg` relativ zum Projektroot.
