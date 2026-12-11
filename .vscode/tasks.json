@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "flatpak-builder",
+      "type": "shell",
+      "command": "docker build -t applejuicenetz/flatpak-build:dev -f Dockerfile . && docker run --rm --name flatpak-builder --env-file .env -v \"${workspaceFolder}:/workdir\" applejuicenetz/flatpak-build:dev make sync-all",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
